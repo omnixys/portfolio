@@ -20,44 +20,44 @@ const nextConfig: NextConfig = {
     },
   },
 
-  async rewrites() {
-    return [
-      {
-        source: "/nexys",
-        destination: SHOWCASE_URL,
-      },
+  // async rewrites() {
+  //   return [
+  //     {
+  //       source: "/nexys",
+  //       destination: SHOWCASE_URL,
+  //     },
 
-      {
-        source: "/nexys/about/me",
-        destination: `${SHOWCASE_URL}/about/me`,
-      },
+  //     {
+  //       source: "/nexys/about/me",
+  //       destination: `${SHOWCASE_URL}/about/me`,
+  //     },
 
-      {
-        source: "/nexys/about/omnixys",
-        destination: `${SHOWCASE_URL}/about/omnixys`,
-      },
+  //     {
+  //       source: "/nexys/about/omnixys",
+  //       destination: `${SHOWCASE_URL}/about/omnixys`,
+  //     },
 
-      {
-        source: "/login",
-        destination: `${NEXYS_URL}/login`,
-      },
+  //     {
+  //       source: "/login",
+  //       destination: `${NEXYS_URL}/login`,
+  //     },
 
-      {
-        source: "/nexys/:path*",
-        destination: `${NEXYS_URL}/:path*`,
-      },
+  //     {
+  //       source: "/nexys/:path*",
+  //       destination: `${NEXYS_URL}/:path*`,
+  //     },
 
-      {
-        source: "/checkpoint/:path*",
-        destination: `${CHECKPOINT_URL}/:path*`,
-      },
+  //     {
+  //       source: "/checkpoint/:path*",
+  //       destination: `${CHECKPOINT_URL}/:path*`,
+  //     },
 
-      {
-        source: "/nexys/checkpoint",
-        destination: `${CHECKPOINT_URL}/checkpoint`,
-      },
-    ];
-  },
+  //     {
+  //       source: "/nexys/checkpoint",
+  //       destination: `${CHECKPOINT_URL}/checkpoint`,
+  //     },
+  //   ];
+  // },
 };
 
 export default nextConfig;
