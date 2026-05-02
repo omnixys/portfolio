@@ -1,6 +1,7 @@
 import { CssBaseline } from "@mui/material";
 import { NextIntlClientProvider } from "next-intl";
 import { ReactNode } from "react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export interface GlobalLayoutProps {
   children: ReactNode;
@@ -12,6 +13,7 @@ export default function RootLayout({ children }: GlobalLayoutProps) {
     <html lang="de">
       <body>
         <CssBaseline />
+        <SpeedInsights />
         {children}
       </body>
     </html>
