@@ -56,7 +56,7 @@ export default function StickyCTA() {
             Jetzt Teil von Omnixys werden
           </Typography>
 
-          <Link href="/login" passHref>
+          <Link href={`${process.env.NEXT_PUBLIC_NEXYS_URL}/login`} passHref>
             <Button
               size="small"
               sx={{
