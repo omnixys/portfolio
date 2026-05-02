@@ -44,12 +44,12 @@ const nextConfig: NextConfig = {
 
       {
         source: "/nexys/:path*",
-        destination: `${NEXYS_URL}/nexys/:path*`,
+        destination: `${NEXYS_URL}/:path*`,
       },
 
       {
         source: "/checkpoint/:path*",
-        destination: `${CHECKPOINT_URL}/checkpoint/:path*`,
+        destination: `${CHECKPOINT_URL}/:path*`,
       },
 
       {
