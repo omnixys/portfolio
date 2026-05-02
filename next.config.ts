@@ -1,16 +1,8 @@
 import { NextConfig } from "next";
 
-const isDocker = process.env.DOCKER === "true";
-
 const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
-
-  output: isDocker ? "standalone" : undefined,
-
-  images: {
-    unoptimized: true,
-  },
 
   typescript: {
     ignoreBuildErrors: true,
@@ -21,8 +13,45 @@ const nextConfig: NextConfig = {
     serverActions: {
       allowedOrigins: ["*"],
     },
+  },
 
-    //  globalNotFound: true,
+  async rewrites() {
+    return [
+      {
+        source: "/nexys",
+        destination: "http://localhost:3000",
+      },
+
+      {
+        source: "/nexys/about/me",
+        destination: "http://localhost:3000/about/me",
+      },
+
+      {
+        source: "/nexys/about/omnixys",
+        destination: "http://localhost:3000/about/omnixys",
+      },
+
+      {
+        source: "/login",
+        destination: "http://localhost:3001/nexys/login",
+      },
+
+      {
+        source: "/nexys/:path*",
+        destination: "http://localhost:3001/nexys/:path*",
+      },
+
+      {
+        source: "/checkpoint/:path*",
+        destination: "http://localhost:3002/checkpoint/:path*",
+      },
+
+      {
+        source: "/nexys/checkpoint",
+        destination: "http://localhost:3002/checkpoint",
+      },
+    ];
   },
 };
 
