@@ -1,5 +1,10 @@
 import { NextConfig } from "next";
 
+
+const NEXYS_URL = process.env.NEXT_PUBLIC_NEXYS_URL!;
+const CHECKPOINT_URL = process.env.NEXT_PUBLIC_CHECKPOINT_URL!;
+const SHOWCASE_URL = process.env.NEXT_PUBLIC_SHOWCASE_URL!;
+
 const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
@@ -19,37 +24,37 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/nexys",
-        destination: "http://localhost:3000",
+        destination: SHOWCASE_URL,
       },
 
       {
         source: "/nexys/about/me",
-        destination: "http://localhost:3000/about/me",
+        destination: `${SHOWCASE_URL}/about/me`,
       },
 
       {
         source: "/nexys/about/omnixys",
-        destination: "http://localhost:3000/about/omnixys",
+        destination: `${SHOWCASE_URL}/about/omnixys`,
       },
 
       {
         source: "/login",
-        destination: "http://localhost:3001/nexys/login",
+        destination: `${NEXYS_URL}/nexys/login`,
       },
 
       {
         source: "/nexys/:path*",
-        destination: "http://localhost:3001/nexys/:path*",
+        destination: `${NEXYS_URL}/nexys/:path*`,
       },
 
       {
         source: "/checkpoint/:path*",
-        destination: "http://localhost:3002/checkpoint/:path*",
+        destination: `${CHECKPOINT_URL}/checkpoint/:path*`,
       },
 
       {
         source: "/nexys/checkpoint",
-        destination: "http://localhost:3002/checkpoint",
+        destination: `${CHECKPOINT_URL}/checkpoint`,
       },
     ];
   },
