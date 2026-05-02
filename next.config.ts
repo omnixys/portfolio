@@ -39,7 +39,7 @@ const nextConfig: NextConfig = {
 
       {
         source: "/login",
-        destination: `${NEXYS_URL}/nexys/login`,
+        destination: `${NEXYS_URL}/login`,
       },
 
       {
