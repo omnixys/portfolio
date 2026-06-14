@@ -17,21 +17,29 @@ export function NavbarLogo() {
       <Box
         sx={{
           cursor: "pointer",
-          "&:hover": { animation: "slowSpin 6s linear infinite" },
+          opacity: 0.86,
+          transition: "opacity 300ms ease",
+          "&:hover": { opacity: 1 },
         }}
       >
-        <Image src="/logo/omnixys-original.png" alt="logo" width={44} height={44} />
+        <Image
+          src="/logo/omnixys-white.png"
+          alt="Omnixys"
+          width={30}
+          height={30}
+        />
       </Box>
 
       <Typography
         sx={{
-          ml: 1.5,
-          fontWeight: 700,
-          color: "grey.300",
-          display: { xs: "none", md: "block" },
+          ml: 1.25,
+          color: "#f3f0e8",
+          fontSize: 13,
+          fontWeight: 620,
+          letterSpacing: "-0.02em",
         }}
       >
-        Nexys
+        Omnixys
       </Typography>
     </Box>
   );

@@ -1,55 +1,40 @@
 "use client";
 
-import { useState } from "react";
-import { Box, IconButton } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
-
-import { NavbarLogo } from "./NavbarLogo";
+import { Box, IconButton } from "@mui/material";
+import { useState } from "react";
 import { NavbarLinks } from "./NavbarLinks";
-import { NavbarSocials } from "./NavbarSocials";
+import { NavbarLogo } from "./NavbarLogo";
 import { NavbarMobileDrawer } from "./NavbarMobileDrawer";
-import { NavItem } from "./navbar.types";
+import type { NavItem } from "./navbar.types";
 
 const ITEMS: NavItem[] = [
-  { label: "About me", href: "/about/me" },
-  { label: "Home", href: "/" },
-  { label: "About Omnixys", href: "/about/omnixys" },
+  { label: "Ecosystem", href: "/" },
+  { label: "Manifesto", href: "/about/omnixys" },
+  { label: "Architecture", href: "/about/omnixys/architecture" },
+  { label: "Creator", href: "/about/me" },
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
-
-  const { scrollY } = useScroll();
-  const [lastY, setLastY] = useState(0);
-
-  useMotionValueEvent(scrollY, "change", (y) => {
-    if (y > lastY && y > 80) setHidden(true);
-    else setHidden(false);
-    setLastY(y);
-  });
 
   return (
     <>
-      <motion.div
-        animate={{
-          y: hidden ? -80 : 0,
-          opacity: hidden ? 0 : 1,
+      <div
+        style={{
+          position: "fixed",
+          top: 0,
+          width: "100%",
+          zIndex: 100,
         }}
-        transition={{
-          duration: 0.35,
-          ease: [0.16, 1, 0.3, 1],
-        }}
-        style={{ position: "fixed", width: "100%", zIndex: 50 }}
       >
         <Box
           sx={{
-            height: 65,
-            px: { xs: 2, md: 5 },
-            backgroundColor: "rgba(3, 0, 20, 0.09)",
-            backdropFilter: "blur(12px)",
-            boxShadow: "0 8px 24px rgba(42, 14, 97, 0.5)",
+            height: 76,
+            px: { xs: 2, md: 4, lg: 6 },
+            borderBottom: "1px solid rgba(243,240,232,0.08)",
+            backgroundColor: "rgba(5,5,7,0.58)",
+            backdropFilter: "blur(18px) saturate(120%)",
           }}
         >
           <Box
@@ -67,35 +52,45 @@ export default function Navbar() {
             </Box>
 
             <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-              <NavbarSocials />
+              <Box
+                component="a"
+                href="https://github.com/omnixys"
+                target="_blank"
+                rel="noreferrer"
+                sx={{
+                  display: { xs: "none", md: "block" },
+                  color: "rgba(243,240,232,0.5)",
+                  fontSize: 10,
+                  fontWeight: 650,
+                  letterSpacing: "0.16em",
+                  textDecoration: "none",
+                  textTransform: "uppercase",
+                  transition: "color 300ms ease",
+                  "&:hover": { color: "#f3f0e8" },
+                }}
+              >
+                Open source ↗
+              </Box>
               <IconButton
                 onClick={() => setOpen(true)}
-                sx={{ display: { md: "none" }, color: "grey.300" }}
+                aria-label="Open navigation"
+                sx={{
+                  display: { md: "none" },
+                  color: "rgba(243,240,232,0.72)",
+                }}
               >
                 <MenuIcon />
               </IconButton>
             </Box>
           </Box>
         </Box>
-      </motion.div>
+      </div>
 
       <NavbarMobileDrawer
         open={open}
         onClose={() => setOpen(false)}
         items={ITEMS}
       />
-
-      {/* Animation */}
-      <style jsx global>{`
-        @keyframes slowSpin {
-          from {
-            transform: rotate(0deg);
-          }
-          to {
-            transform: rotate(360deg);
-          }
-        }
-      `}</style>
     </>
   );
 }

@@ -1,12 +1,11 @@
 "use client";
 
-import React from "react";
-import { CssBaseline, ThemeProvider } from "@mui/material";
 import type { PaletteMode } from "@mui/material";
+import { ThemeProvider } from "@mui/material";
+import React from "react";
 import { STORAGE_MODE, STORAGE_SCHEME } from "@/constants/color";
-import { triggerAccentPulse } from "@/themes/accent-animation";
 import { createAppTheme } from "@/themes/createAppTheme";
-import { OmnixysColorScheme } from "@/themes/paletteTypes";
+import type { OmnixysColorScheme } from "@/themes/paletteTypes";
 
 // -------------------------------------------------------------
 // Context Types
@@ -22,9 +21,14 @@ type ThemeModeContextValue = {
 // -------------------------------------------------------------
 // React Context
 // -------------------------------------------------------------
-export const ThemeModeContext = React.createContext<ThemeModeContextValue | null>(null);
+export const ThemeModeContext =
+  React.createContext<ThemeModeContextValue | null>(null);
 
-export default function ThemeModeProvider({ children }: { children: React.ReactNode }) {
+export default function ThemeModeProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   // -------------------------------------------------------------
   // State
   // -------------------------------------------------------------
@@ -35,35 +39,21 @@ export default function ThemeModeProvider({ children }: { children: React.ReactN
   // Load mode + scheme from localStorage
   // -------------------------------------------------------------
   React.useEffect(() => {
-    const savedMode = window.localStorage.getItem(STORAGE_MODE) as PaletteMode | null;
+    const savedMode = window.localStorage.getItem(
+      STORAGE_MODE,
+    ) as PaletteMode | null;
 
-    const savedScheme = window.localStorage.getItem(STORAGE_SCHEME) as OmnixysColorScheme | null;
+    const savedScheme = window.localStorage.getItem(
+      STORAGE_SCHEME,
+    ) as OmnixysColorScheme | null;
 
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const prefersDark = window.matchMedia(
+      "(prefers-color-scheme: dark)",
+    ).matches;
 
     setMode(savedMode ?? (prefersDark ? "dark" : "light"));
     setScheme(savedScheme ?? "original");
   }, []);
-
-  // -------------------------------------------------------------
-  // Smooth iOS-like transition on theme change
-  // -------------------------------------------------------------
-  React.useEffect(() => {
-    const root = document.documentElement;
-    root.classList.add("theme-transition");
-
-    const accent = getComputedStyle(root).getPropertyValue("--mui-palette-primary-main").trim();
-
-    if (accent) {
-      triggerAccentPulse(accent);
-    }
-
-    const timeout = setTimeout(() => {
-      root.classList.remove("theme-transition");
-    }, 350);
-
-    return () => clearTimeout(timeout);
-  }, [mode, scheme]);
 
   // -------------------------------------------------------------
   // Context value
@@ -95,14 +85,14 @@ export default function ThemeModeProvider({ children }: { children: React.ReactN
   // -------------------------------------------------------------
   // Theme creation
   // -------------------------------------------------------------
-  const theme = React.useMemo(() => createAppTheme(mode, scheme), [mode, scheme]);
+  const theme = React.useMemo(
+    () => createAppTheme(mode, scheme),
+    [mode, scheme],
+  );
 
   return (
     <ThemeModeContext.Provider value={value}>
-      <ThemeProvider theme={theme}>
-        <CssBaseline />
-        {children}
-      </ThemeProvider>
+      <ThemeProvider theme={theme}>{children}</ThemeProvider>
     </ThemeModeContext.Provider>
   );
 }

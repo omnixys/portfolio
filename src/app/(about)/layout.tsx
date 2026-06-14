@@ -1,9 +1,6 @@
-import { Box, createTheme } from "@mui/material";
-import { Inter } from "next/font/google";
-import React from "react";
 import type { Metadata } from "next";
 import Navbar from "@/components/layout/navbar/landing/Navbar";
-import StarsCanvas from "@/components/background/StarBackground";
+import RootProvider from "@/providers/RootProvider";
 
 export const metadata: Metadata = {
   title: "About · Omnixys",
@@ -17,16 +14,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <Box
-      sx={{
+    <div
+      style={{
         minHeight: "100vh",
-        backgroundColor: "#26252b",
+        backgroundColor: "#050507",
         position: "relative",
       }}
     >
-      <StarsCanvas />
-      <Navbar />
-      {children}
-    </Box>
+      <RootProvider>
+        <Navbar />
+        {children}
+      </RootProvider>
+    </div>
   );
 }

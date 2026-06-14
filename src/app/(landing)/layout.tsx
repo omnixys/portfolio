@@ -1,16 +1,12 @@
-import StarsCanvas from "@/components/background/StarBackground";
-import { Box } from "@mui/material";
 import type { Metadata } from "next";
-import React from "react";
+import type React from "react";
 import Navbar from "@/components/layout/navbar/landing/Navbar";
 import RootProvider from "@/providers/RootProvider";
-import Footer from "@/components/layout/Footer";
-
 
 export const metadata: Metadata = {
-  title: "Omnixys",
+  title: "Omnixys · The Platform Ecosystem",
   description:
-    "Omnixys is a modular, event-driven platform for building scalable, secure, and domain-driven software systems.",
+    "Omnixys is a family of connected platforms built on a shared digital foundation.",
 };
 
 export default function RootLayout({
@@ -19,23 +15,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <Box
-      sx={{
+    <div
+      style={{
         minHeight: "100vh",
-        backgroundColor: "#030014",
-        overflowY: "auto",
+        backgroundColor: "#050507",
         overflowX: "hidden",
         position: "relative",
       }}
     >
-      <StarsCanvas />
-      <Navbar />
-
       <RootProvider>
+        <Navbar />
         {children}
-
-        <Footer isFullSize={true} />
       </RootProvider>
-    </Box>
+    </div>
   );
 }

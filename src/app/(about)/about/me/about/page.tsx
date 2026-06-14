@@ -15,7 +15,7 @@ import { useRef, useState } from "react";
 const MotionBox = motion.create(Box);
 const MotionTypography = motion.create(Typography);
 
-export const skillList: Skill[] = [
+const skillList: Skill[] = [
   // =====================
   // LANGUAGES
   // =====================

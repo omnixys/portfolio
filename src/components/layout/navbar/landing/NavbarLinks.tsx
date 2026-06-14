@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { Box } from "@mui/material";
-import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { NavItem } from "./navbar.types";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { NavItem } from "./navbar.types";
 
 export function NavbarLinks({ items }: { items: NavItem[] }) {
   const pathname = usePathname();
@@ -13,18 +13,13 @@ export function NavbarLinks({ items }: { items: NavItem[] }) {
     <Box
       sx={{
         display: { xs: "none", md: "flex" },
-        gap: { md: 3, lg: 5 },
-        px: 4,
-        py: 1.2,
-        borderRadius: 999,
-        border: "1px solid rgba(112, 66, 248, 0.38)",
-        backgroundColor: "rgba(3, 0, 20, 0.37)",
+        gap: { md: 2.8, lg: 4.2 },
         position: "relative",
       }}
     >
       {items.map((item) => {
         const active =
-          pathname === item.href || pathname.startsWith(item.href + "/");
+          pathname === item.href || pathname.startsWith(`${item.href}/`);
 
         return (
           <Box key={item.href} sx={{ position: "relative" }}>
@@ -32,16 +27,16 @@ export function NavbarLinks({ items }: { items: NavItem[] }) {
               <motion.div
                 layoutId="nav-active-indicator"
                 transition={{
-                  type: "spring",
-                  stiffness: 500,
-                  damping: 30,
+                  duration: 0.45,
+                  ease: [0.16, 1, 0.3, 1],
                 }}
                 style={{
                   position: "absolute",
-                  inset: -6,
-                  borderRadius: 999,
-                  background:
-                    "linear-gradient(90deg, rgba(112,66,248,0.25), rgba(155,123,255,0.25))",
+                  right: 0,
+                  bottom: -9,
+                  left: 0,
+                  height: 1,
+                  background: "rgba(243,240,232,0.72)",
                 }}
               />
             )}
@@ -53,9 +48,11 @@ export function NavbarLinks({ items }: { items: NavItem[] }) {
                 position: "relative",
                 zIndex: 1,
                 textDecoration: "none",
-                color: active ? "#C5B6FF" : "#D1D5DB",
-                fontWeight: active ? 600 : 400,
-                fontSize: "0.95rem",
+                color: active ? "#f3f0e8" : "rgba(243,240,232,0.45)",
+                fontWeight: 650,
+                fontSize: "0.61rem",
+                letterSpacing: "0.16em",
+                textTransform: "uppercase",
               }}
             >
               {item.label}

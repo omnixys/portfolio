@@ -1,11 +1,11 @@
 "use client";
 
-import { Drawer, Stack, Box } from "@mui/material";
-import Link from "next/link";
+import { Box, Drawer, Stack } from "@mui/material";
 import Image from "next/image";
-import { NavItem } from "./navbar.types";
-import { Socials } from "@/constants/socials";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Socials } from "@/constants/socials";
+import type { NavItem } from "./navbar.types";
 
 export function NavbarMobileDrawer({
   open,
@@ -25,17 +25,18 @@ export function NavbarMobileDrawer({
       onClose={onClose}
       PaperProps={{
         sx: {
-          width: 260,
-          backgroundColor: "rgba(3, 0, 20, 0.9)",
-          backdropFilter: "blur(16px)",
-          color: "grey.200",
+          width: 300,
+          backgroundColor: "rgba(7, 7, 9, 0.96)",
+          backdropFilter: "blur(20px)",
+          color: "#f3f0e8",
+          borderLeft: "1px solid rgba(243,240,232,0.1)",
         },
       }}
     >
       <Stack spacing={3} sx={{ p: 3 }}>
         {items.map((item) => {
           const active =
-            pathname === item.href || pathname.startsWith(item.href + "/");
+            pathname === item.href || pathname.startsWith(`${item.href}/`);
 
           return (
             <Link
@@ -45,9 +46,11 @@ export function NavbarMobileDrawer({
               onClick={onClose}
               style={{
                 textDecoration: "none",
-                fontSize: "1.05rem",
-                fontWeight: active ? 600 : 400,
-                color: active ? "#C5B6FF" : "#D1D5DB",
+                fontSize: "0.72rem",
+                fontWeight: 650,
+                letterSpacing: "0.15em",
+                textTransform: "uppercase",
+                color: active ? "#f3f0e8" : "rgba(243,240,232,0.48)",
               }}
             >
               {item.label}

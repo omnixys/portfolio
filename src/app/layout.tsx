@@ -1,19 +1,12 @@
-import { CssBaseline } from "@mui/material";
-import { NextIntlClientProvider } from "next-intl";
-import { ReactNode } from "react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import type { ReactNode } from "react";
+import "./globals.css";
 
-export interface GlobalLayoutProps {
-  children: ReactNode;
-  modal: ReactNode;
-}
-
-export default function RootLayout({ children }: GlobalLayoutProps) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="de">
       <body>
-        <CssBaseline />
         <SpeedInsights />
         <Analytics />
         {children}
