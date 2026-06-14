@@ -1,6 +1,7 @@
 "use client";
 
-import { Typography, TypographyProps } from "@mui/material";
+import { Typography, type TypographyProps } from "@mui/material";
+import { useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 interface TypingWordProps extends TypographyProps {
@@ -21,11 +22,19 @@ export default function TypingWord({
   cursor = true,
   ...typographyProps
 }: TypingWordProps) {
+  const reducedMotion = useReducedMotion();
   const [wordIndex, setWordIndex] = useState(0);
   const [text, setText] = useState("");
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
+    if (reducedMotion) {
+      setText(words[0] ?? "");
+      setDeleting(false);
+      setWordIndex(0);
+      return;
+    }
+
     const currentWord = words[wordIndex];
     let timeout: NodeJS.Timeout;
 
@@ -64,12 +73,13 @@ export default function TypingWord({
     deletingSpeed,
     pauseAfterType,
     pauseAfterDelete,
+    reducedMotion,
   ]);
 
   return (
     <Typography component="span" {...typographyProps}>
       {text}
-      {cursor && (
+      {cursor && !reducedMotion && (
         <span
           aria-hidden
           style={{

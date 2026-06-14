@@ -17,7 +17,7 @@ export default function RootLayout({
     <div
       style={{
         minHeight: "100vh",
-        backgroundColor: "#050507",
+        backgroundColor: "rgba(5, 5, 7, 0.78)",
         position: "relative",
       }}
     >

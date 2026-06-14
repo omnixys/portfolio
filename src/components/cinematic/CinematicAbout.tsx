@@ -4,6 +4,11 @@ import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import styles from "./cinematic.module.css";
 import EcosystemConstellation from "./EcosystemConstellation";
+import {
+  OMNIXYS_CHAPTER_LABELS,
+  OMNIXYS_CHAPTER_ORDER,
+  OMNIXYS_CHAPTERS,
+} from "./omnixysChapters";
 
 const principles = [
   {
@@ -175,6 +180,32 @@ export default function CinematicAbout() {
           <span>Events</span>
           <span>Trust</span>
           <span>Signals</span>
+        </div>
+      </section>
+
+      <section className={styles.manifestSection}>
+        <ManifestReveal className={styles.manifestIntro}>
+          <p className={styles.chapterNumber}>The Chapters</p>
+          <h2>Follow the system deeper.</h2>
+          <p>
+            Each chapter examines one part of the ecosystem without losing sight
+            of the platform family around it.
+          </p>
+        </ManifestReveal>
+        <div className={styles.chapterDirectory}>
+          {OMNIXYS_CHAPTER_ORDER.map((slug) => (
+            <ManifestReveal key={slug}>
+              <Link
+                href={`/about/omnixys/${slug}`}
+                className={styles.chapterDirectoryRow}
+              >
+                <span>{OMNIXYS_CHAPTERS[slug].number}</span>
+                <h3>{OMNIXYS_CHAPTER_LABELS[slug]}</h3>
+                <p>{OMNIXYS_CHAPTERS[slug].lead}</p>
+                <strong>↗</strong>
+              </Link>
+            </ManifestReveal>
+          ))}
         </div>
       </section>
 

@@ -1,9 +1,9 @@
 "use client";
 
 import { Box } from "@mui/material";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 const MotionBox = motion.create(Box);
 
@@ -15,6 +15,7 @@ export default function TransitionProvider({
   children,
 }: TransitionProviderProps) {
   const pathname = usePathname();
+  const reducedMotion = useReducedMotion();
 
   return (
     <AnimatePresence mode="wait">
@@ -22,10 +23,9 @@ export default function TransitionProvider({
         key={pathname}
         sx={{
           width: "100vw",
-          height: "100vh",
-          background:
-            "linear-gradient(to bottom, rgb(219 234 254), rgb(254 202 202))", // blue-100 → red-100
-          zIndex: 1300,
+          minHeight: "100vh",
+          position: "relative",
+          zIndex: 1,
         }}
       >
         {/* TOP CURTAIN */}
@@ -39,10 +39,11 @@ export default function TransitionProvider({
             borderBottomLeftRadius: 100,
             borderBottomRightRadius: 100,
             zIndex: 40,
+            pointerEvents: "none",
           }}
           animate={{ height: "0vh" }}
-          exit={{ height: "140vh" }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          exit={{ height: reducedMotion ? "0vh" : "140vh" }}
+          transition={{ duration: reducedMotion ? 0 : 0.5, ease: "easeOut" }}
         />
 
         {/* PAGE LABEL */}
@@ -57,8 +58,9 @@ export default function TransitionProvider({
             fontSize: "6rem", // text-8xl
             cursor: "default",
             zIndex: 50,
+            pointerEvents: "none",
           }}
-          initial={{ opacity: 1 }}
+          initial={{ opacity: reducedMotion ? 0 : 1 }}
           animate={{ opacity: 0 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
@@ -77,13 +79,19 @@ export default function TransitionProvider({
             borderTopLeftRadius: 100,
             borderTopRightRadius: 100,
             zIndex: 30,
+            pointerEvents: "none",
           }}
-          initial={{ height: "140vh" }}
-          animate={{ height: "0vh", transition: { delay: 0.5 } }}
+          initial={{ height: reducedMotion ? "0vh" : "140vh" }}
+          animate={{
+            height: "0vh",
+            transition: { delay: reducedMotion ? 0 : 0.5 },
+          }}
         />
 
         {/* PAGE CONTENT */}
-        <Box sx={{ height: "calc(100vh - 6rem)" }}>{children}</Box>
+        <Box sx={{ minHeight: "100vh", position: "relative", zIndex: 1 }}>
+          {children}
+        </Box>
       </Box>
     </AnimatePresence>
   );

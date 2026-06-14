@@ -19,10 +19,16 @@ body {
 
 body {
   color: var(--foreground);
-  background: var(--background);
+  background: #050507;
   font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.site-content-layer {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
 }
 
 * {

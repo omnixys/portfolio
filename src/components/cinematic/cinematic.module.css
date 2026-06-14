@@ -7,7 +7,7 @@
   --violet: #9673ff;
   --violet-soft: rgba(150, 115, 255, 0.2);
   position: relative;
-  z-index: 21;
+  z-index: 1;
   width: 100%;
   overflow: clip;
   background:
@@ -15,7 +15,7 @@
       circle at 50% 0%,
       rgba(93, 61, 175, 0.14),
       transparent 29rem
-    ), var(--void);
+    ), rgba(5, 5, 7, 0.84);
   color: var(--ink);
   font-family:
     Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI",
@@ -545,7 +545,7 @@
 .fragmentChapter {
   background:
     linear-gradient(120deg, rgba(255, 255, 255, 0.018), transparent 48%),
-    #070709;
+    rgba(7, 7, 9, 0.86);
 }
 
 .fragmentGrid {
@@ -722,7 +722,7 @@
       circle at 32% 56%,
       rgba(113, 73, 221, 0.11),
       transparent 23rem
-    ), #060608;
+    ), rgba(6, 6, 8, 0.86);
 }
 
 .nexysStage {
@@ -838,7 +838,12 @@
 }
 
 .technologyChapter {
-  background: linear-gradient(180deg, #050507, #07070a 50%, #050507);
+  background: linear-gradient(
+    180deg,
+    rgba(5, 5, 7, 0.82),
+    rgba(7, 7, 10, 0.9) 50%,
+    rgba(5, 5, 7, 0.82)
+  );
 }
 
 .technologyRow {
@@ -977,7 +982,7 @@
       circle at 68% 10%,
       rgba(105, 70, 203, 0.15),
       transparent 30rem
-    ), var(--void);
+    ), rgba(5, 5, 7, 0.84);
 }
 
 .manifestHero {
@@ -1094,7 +1099,7 @@
       circle at 65% 58%,
       rgba(111, 73, 220, 0.12),
       transparent 26rem
-    ), #070709;
+    ), rgba(7, 7, 9, 0.86);
 }
 
 .namingDisplay {
@@ -1166,7 +1171,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: #070709;
+  background: rgba(7, 7, 9, 0.88);
 }
 
 .architectureWords {
@@ -1186,6 +1191,55 @@
   font-weight: 650;
   letter-spacing: 0.15em;
   text-transform: uppercase;
+}
+
+.chapterDirectory {
+  max-width: 82rem;
+  margin: clamp(6rem, 11vw, 11rem) auto 0;
+  border-top: 1px solid var(--line);
+}
+
+.chapterDirectoryRow {
+  display: grid;
+  grid-template-columns: 4rem minmax(13rem, 0.7fr) 1fr auto;
+  gap: 2rem;
+  align-items: center;
+  padding: 2.7rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  transition: padding 300ms ease;
+}
+
+.chapterDirectoryRow:hover {
+  padding-right: 0.7rem;
+  padding-left: 0.7rem;
+}
+
+.chapterDirectoryRow > span {
+  color: rgba(243, 240, 232, 0.3);
+  font-size: 0.57rem;
+  font-weight: 650;
+  letter-spacing: 0.17em;
+}
+
+.chapterDirectoryRow h3 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.7vw, 2.9rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+}
+
+.chapterDirectoryRow p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.chapterDirectoryRow strong {
+  color: rgba(243, 240, 232, 0.48);
+  font-weight: 400;
 }
 
 .manifestClosing {
@@ -1409,6 +1463,16 @@
   .technologyRow > p,
   .familyRow > p {
     grid-column: 2;
+  }
+
+  .chapterDirectoryRow {
+    grid-template-columns: 3rem 1fr auto;
+    gap: 1.2rem;
+    padding: 2.2rem 0;
+  }
+
+  .chapterDirectoryRow p {
+    grid-column: 2 / -1;
   }
 
   .ecosystemSticky {

@@ -1,0 +1,1327 @@
+.followPage {
+  --follow-void: rgba(5, 5, 7, 0.78);
+  --follow-panel: rgba(15, 13, 20, 0.58);
+  --follow-ink: #f3f0e8;
+  --follow-muted: rgba(243, 240, 232, 0.58);
+  --follow-line: rgba(243, 240, 232, 0.13);
+  --follow-violet: #a58aff;
+  --follow-cyan: #8cd9e8;
+  --follow-gold: #d7bc82;
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  overflow: clip;
+  background:
+    radial-gradient(
+      circle at 75% 8%,
+      rgba(111, 73, 220, 0.15),
+      transparent 29rem
+    ),
+    radial-gradient(
+      circle at 12% 42%,
+      rgba(54, 108, 126, 0.08),
+      transparent 25rem
+    ), var(--follow-void);
+  color: var(--follow-ink);
+  font-family:
+    Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI",
+    sans-serif;
+}
+
+.followAmbient {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      115deg,
+      transparent 10%,
+      rgba(255, 255, 255, 0.012) 50%,
+      transparent 90%
+    ),
+    radial-gradient(
+      circle at 50% 70%,
+      rgba(137, 98, 255, 0.05),
+      transparent 36rem
+    );
+}
+
+.followEyebrow {
+  margin: 0 0 1.7rem;
+  color: rgba(243, 240, 232, 0.43);
+  font-size: 0.62rem;
+  font-weight: 650;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.chapterHero {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  padding: 10rem clamp(1.25rem, 6vw, 6rem) 7rem;
+  display: grid;
+  grid-template-columns: minmax(21rem, 0.9fr) minmax(28rem, 1.1fr);
+  gap: clamp(3rem, 7vw, 8rem);
+  align-items: center;
+}
+
+.chapterHeroCopy {
+  max-width: 54rem;
+}
+
+.chapterHero h1,
+.chapterThesis h2,
+.sectionHeading h2,
+.focusCopy h2,
+.chapterClosing h2,
+.portfolioHero h1,
+.portfolioIntro h2,
+.contactIntro h1 {
+  margin: 0;
+  color: var(--follow-ink);
+  font-size: clamp(3.2rem, 7vw, 7.8rem);
+  font-weight: 500;
+  letter-spacing: -0.072em;
+  line-height: 0.98;
+}
+
+.chapterLead {
+  max-width: 38rem;
+  margin: 2.2rem 0 0;
+  color: var(--follow-muted);
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  letter-spacing: -0.02em;
+  line-height: 1.7;
+}
+
+.chapterRailVisual {
+  position: relative;
+  min-height: 36rem;
+  display: grid;
+  align-content: center;
+  gap: 1.2rem;
+}
+
+.railCore {
+  position: relative;
+  width: min(72%, 22rem);
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 2.5rem;
+  border: 1px solid rgba(190, 168, 255, 0.24);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(118, 77, 224, 0.15), transparent 68%);
+  box-shadow: 0 0 90px rgba(111, 73, 220, 0.1);
+}
+
+.railCore::before,
+.railCore::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(190, 168, 255, 0.1);
+  border-radius: 50%;
+}
+
+.railCore::before {
+  inset: 14%;
+}
+
+.railCore::after {
+  inset: 29%;
+}
+
+.railCore span {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(2.4rem, 5vw, 4.7rem);
+  font-weight: 500;
+  letter-spacing: -0.075em;
+}
+
+.railCore small {
+  position: relative;
+  z-index: 1;
+  margin-top: 0.65rem;
+  color: rgba(243, 240, 232, 0.35);
+  font-size: 0.53rem;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.railLine {
+  position: absolute;
+  right: 14%;
+  bottom: 5rem;
+  left: 14%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(165, 138, 255, 0.45),
+    transparent
+  );
+}
+
+.railNode {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.8rem 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.9rem 1.1rem;
+  border-top: 1px solid var(--follow-line);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.018), transparent);
+}
+
+.railNode::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 13%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--follow-violet);
+  box-shadow: 0 0 12px var(--follow-violet);
+}
+
+.railNode span,
+.principleLine > span {
+  color: rgba(243, 240, 232, 0.26);
+  font-size: 0.56rem;
+  font-weight: 650;
+  letter-spacing: 0.17em;
+}
+
+.railNode strong {
+  font-size: 0.72rem;
+  font-weight: 620;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.chapterIndex {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  padding: 0 clamp(1.25rem, 6vw, 6rem);
+  border-top: 1px solid var(--follow-line);
+  border-bottom: 1px solid var(--follow-line);
+  scrollbar-width: none;
+}
+
+.chapterIndex::-webkit-scrollbar {
+  display: none;
+}
+
+.chapterIndex a {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 4.5rem;
+  padding: 0 1.3rem;
+  border-right: 1px solid var(--follow-line);
+  color: rgba(243, 240, 232, 0.42);
+  font-size: 0.62rem;
+  font-weight: 650;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    color 250ms ease,
+    background 250ms ease;
+}
+
+.chapterIndex a:first-child {
+  border-left: 1px solid var(--follow-line);
+}
+
+.chapterIndex a:hover,
+.chapterIndex a[aria-current="page"] {
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--follow-ink);
+}
+
+.chapterIndex span {
+  color: rgba(165, 138, 255, 0.62);
+  font-size: 0.48rem;
+}
+
+.chapterThesis,
+.principleSection,
+.focusSection,
+.chapterClosing,
+.portfolioIntro,
+.portfolioProjects,
+.portfolioCapabilities,
+.portfolioClosing {
+  position: relative;
+  z-index: 1;
+  padding: clamp(8rem, 14vw, 15rem) clamp(1.25rem, 7vw, 7rem);
+  border-top: 1px solid rgba(243, 240, 232, 0.055);
+}
+
+.chapterThesis > div {
+  max-width: 80rem;
+}
+
+.chapterThesis h2 {
+  max-width: 78rem;
+}
+
+.thesisDetail {
+  max-width: 43rem;
+  margin: 3rem 0 0 auto;
+  color: var(--follow-muted);
+  font-size: clamp(1.1rem, 1.8vw, 1.55rem);
+  letter-spacing: -0.03em;
+  line-height: 1.6;
+}
+
+.sectionHeading {
+  max-width: 67rem;
+}
+
+.sectionHeading h2,
+.focusCopy h2 {
+  font-size: clamp(2.9rem, 6vw, 6.8rem);
+}
+
+.principleRail {
+  max-width: 86rem;
+  margin: clamp(6rem, 11vw, 11rem) auto 0;
+  border-top: 1px solid var(--follow-line);
+}
+
+.principleLine {
+  display: grid;
+  grid-template-columns: 4rem 8rem minmax(16rem, 0.75fr) 1fr;
+  gap: 2rem;
+  align-items: start;
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--follow-line);
+}
+
+.principleSignal {
+  margin: 0;
+  color: rgba(243, 240, 232, 0.36);
+  font-size: 0.58rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.principleLine h3 {
+  margin: 0;
+  font-size: clamp(1.55rem, 2.6vw, 2.9rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+
+.principleText {
+  color: var(--follow-muted);
+  font-size: 0.94rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.7;
+  text-transform: none;
+}
+
+.focusSection {
+  min-height: 110svh;
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: clamp(4rem, 10vw, 12rem);
+  align-items: center;
+  overflow: hidden;
+  background: rgba(10, 9, 13, 0.74);
+}
+
+.focusGlow {
+  position: absolute;
+  right: 10%;
+  bottom: 8%;
+  width: 32rem;
+  height: 32rem;
+  border-radius: 50%;
+  pointer-events: none;
+  background: rgba(111, 73, 220, 0.09);
+  filter: blur(90px);
+}
+
+.focusCopy {
+  position: relative;
+  z-index: 1;
+}
+
+.focusDescription {
+  max-width: 35rem;
+  margin: 2.4rem 0 0;
+  color: var(--follow-muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.focusSystem {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.1rem;
+  padding: clamp(1rem, 3vw, 2.4rem);
+  border: 1px solid rgba(213, 201, 255, 0.14);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.035), transparent 55%),
+    rgba(7, 6, 10, 0.42);
+  backdrop-filter: blur(18px);
+}
+
+.focusSpine {
+  position: absolute;
+  top: 2rem;
+  bottom: 2rem;
+  left: 3.2rem;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(165, 138, 255, 0.58),
+    transparent
+  );
+}
+
+.focusPoint {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.1rem 1fr;
+  gap: 1.2rem;
+  align-items: center;
+  min-height: 7rem;
+  padding: 1rem 1.4rem;
+  border-bottom: 1px solid var(--follow-line);
+}
+
+.focusPoint:last-child {
+  border-bottom: 0;
+}
+
+.focusPoint span {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  place-items: center;
+  border: 1px solid rgba(165, 138, 255, 0.4);
+  border-radius: 50%;
+  background: #0b0910;
+  color: rgba(243, 240, 232, 0.64);
+  font-size: 0.56rem;
+  font-weight: 650;
+}
+
+.focusPoint p {
+  margin: 0;
+  color: rgba(243, 240, 232, 0.75);
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  line-height: 1.65;
+}
+
+.chapterClosing {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.chapterClosing h2 {
+  max-width: 82rem;
+}
+
+.chapterActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 10rem;
+  border-top: 1px solid var(--follow-line);
+  border-bottom: 1px solid var(--follow-line);
+}
+
+.chapterActions a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 2.3rem;
+  color: var(--follow-ink);
+  font-size: clamp(1.2rem, 2.4vw, 2.3rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  text-decoration: none;
+  transition: background 250ms ease;
+}
+
+.chapterActions a + a {
+  align-items: flex-end;
+  border-left: 1px solid var(--follow-line);
+  text-align: right;
+}
+
+.chapterActions a:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.chapterActions span {
+  color: rgba(243, 240, 232, 0.35);
+  font-size: 0.52rem;
+  font-weight: 650;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.portfolioPage {
+  background:
+    radial-gradient(
+      circle at 76% 9%,
+      rgba(49, 112, 132, 0.12),
+      transparent 27rem
+    ),
+    radial-gradient(
+      circle at 15% 60%,
+      rgba(111, 73, 220, 0.1),
+      transparent 31rem
+    ), var(--follow-void);
+}
+
+.portfolioHero {
+  position: relative;
+  z-index: 1;
+  min-height: 110svh;
+  padding: 10rem clamp(1.25rem, 6vw, 6rem) 7rem;
+  display: grid;
+  grid-template-columns: minmax(24rem, 1fr) minmax(28rem, 0.9fr);
+  gap: clamp(3rem, 8vw, 10rem);
+  align-items: center;
+}
+
+.portfolioHeroCopy > p:nth-of-type(2) {
+  max-width: 39rem;
+  margin: 2.3rem 0 0;
+  color: var(--follow-muted);
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  line-height: 1.72;
+}
+
+.portfolioHeroLinks,
+.portfolioClosingLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin-top: 2.6rem;
+}
+
+.portfolioHeroLinks a,
+.portfolioClosingLinks a {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--follow-line);
+  color: rgba(243, 240, 232, 0.7);
+  font-size: 0.65rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    border-color 250ms ease,
+    color 250ms ease;
+}
+
+.portfolioHeroLinks a:hover,
+.portfolioClosingLinks a:hover {
+  border-bottom-color: var(--follow-ink);
+  color: var(--follow-ink);
+}
+
+.portfolioSystem {
+  position: relative;
+  width: min(100%, 39rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin-inline: auto;
+}
+
+.portfolioSystem::before,
+.portfolioSystem::after,
+.portfolioOrbit {
+  position: absolute;
+  border: 1px solid rgba(190, 168, 255, 0.14);
+  border-radius: 50%;
+}
+
+.portfolioSystem::before {
+  content: "";
+  inset: 4%;
+}
+
+.portfolioSystem::after {
+  content: "";
+  inset: 21%;
+  border-style: dashed;
+}
+
+.portfolioSystemCore {
+  position: relative;
+  z-index: 1;
+  width: 42%;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(190, 168, 255, 0.3);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(111, 73, 220, 0.21),
+    rgba(8, 7, 11, 0.7) 67%
+  );
+  box-shadow: 0 0 75px rgba(111, 73, 220, 0.14);
+  text-align: center;
+}
+
+.portfolioSystemCore strong {
+  font-size: clamp(1.4rem, 3vw, 2.8rem);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+}
+
+.portfolioSystemCore span {
+  max-width: 9rem;
+  margin-top: 0.7rem;
+  color: rgba(243, 240, 232, 0.37);
+  font-size: 0.46rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.portfolioOrbit {
+  inset: 4%;
+}
+
+.portfolioOrbit span {
+  position: absolute;
+  padding: 0.45rem 0.75rem;
+  background: #08070b;
+  color: rgba(243, 240, 232, 0.48);
+  font-size: 0.52rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.portfolioOrbit span:nth-child(1) {
+  top: 9%;
+  left: 10%;
+}
+
+.portfolioOrbit span:nth-child(2) {
+  top: 12%;
+  right: 4%;
+}
+
+.portfolioOrbit span:nth-child(3) {
+  right: 7%;
+  bottom: 9%;
+}
+
+.portfolioOrbit span:nth-child(4) {
+  bottom: 11%;
+  left: 3%;
+}
+
+.portfolioIntro {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1fr 0.62fr;
+  gap: clamp(4rem, 10vw, 12rem);
+  align-items: center;
+}
+
+.portfolioIntro h2 {
+  font-size: clamp(3rem, 6.4vw, 7.3rem);
+}
+
+.portfolioIntroCopy {
+  align-self: end;
+  padding-bottom: 1rem;
+}
+
+.portfolioIntroCopy > p {
+  margin: 0;
+  color: var(--follow-muted);
+  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+  letter-spacing: -0.025em;
+  line-height: 1.65;
+}
+
+.portfolioIntroCopy div {
+  display: grid;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--follow-line);
+}
+
+.portfolioIntroCopy span {
+  color: rgba(243, 240, 232, 0.36);
+  font-size: 0.57rem;
+  font-weight: 650;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.portfolioSectionHeading {
+  max-width: 76rem;
+}
+
+.portfolioSectionHeading h2 {
+  margin: 0;
+  font-size: clamp(3rem, 6.5vw, 7.4rem);
+  font-weight: 500;
+  letter-spacing: -0.07em;
+  line-height: 0.98;
+}
+
+.caseStudyList {
+  max-width: 92rem;
+  margin: clamp(7rem, 13vw, 13rem) auto 0;
+  border-top: 1px solid var(--follow-line);
+}
+
+.caseStudy {
+  min-height: 42rem;
+  display: grid;
+  grid-template-columns: 7rem minmax(22rem, 0.95fr) minmax(22rem, 1.05fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  align-items: center;
+  padding: clamp(4rem, 8vw, 8rem) 0;
+  border-bottom: 1px solid var(--follow-line);
+}
+
+.caseStudyMeta {
+  align-self: start;
+}
+
+.caseStudyMeta span {
+  color: rgba(243, 240, 232, 0.27);
+  font-size: 0.58rem;
+  font-weight: 650;
+  letter-spacing: 0.17em;
+}
+
+.caseStudyMeta p,
+.caseStudyCopy > p:first-child {
+  margin: 1rem 0 0;
+  color: rgba(243, 240, 232, 0.37);
+  font-size: 0.54rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.caseStudyVisual {
+  position: relative;
+  aspect-ratio: 1 / 0.78;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid rgba(210, 199, 255, 0.15);
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(111, 73, 220, 0.14),
+      transparent 42%
+    ), linear-gradient(145deg, rgba(255, 255, 255, 0.025), transparent);
+}
+
+.caseStudyVisual::before,
+.caseStudyVisual::after,
+.caseStudyVisual div {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(190, 168, 255, 0.14);
+  border-radius: 50%;
+}
+
+.caseStudyVisual::before {
+  width: 62%;
+  aspect-ratio: 1;
+}
+
+.caseStudyVisual::after {
+  width: 86%;
+  aspect-ratio: 1;
+  border-style: dashed;
+}
+
+.caseStudyVisual div {
+  width: 42%;
+  aspect-ratio: 1;
+  background: rgba(111, 73, 220, 0.05);
+}
+
+.caseStudyVisual span,
+.caseStudyVisual strong {
+  position: relative;
+  z-index: 1;
+}
+
+.caseStudyVisual span {
+  color: rgba(243, 240, 232, 0.33);
+  font-size: 0.5rem;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.caseStudyVisual strong {
+  margin-top: 0.5rem;
+  font-size: clamp(2.2rem, 5vw, 5rem);
+  font-weight: 500;
+  letter-spacing: -0.075em;
+}
+
+.caseStudyCopy h3 {
+  margin: 0.9rem 0 1.5rem;
+  font-size: clamp(2.5rem, 5vw, 5.5rem);
+  font-weight: 500;
+  letter-spacing: -0.07em;
+  line-height: 0.95;
+}
+
+.caseStudyCopy > p:nth-of-type(2) {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--follow-muted);
+  line-height: 1.72;
+}
+
+.caseStudyCopy a {
+  display: inline-flex;
+  gap: 1rem;
+  margin-top: 2.4rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--follow-line);
+  color: rgba(243, 240, 232, 0.75);
+  font-size: 0.62rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.capabilityRail {
+  max-width: 88rem;
+  margin: clamp(6rem, 11vw, 11rem) auto 0;
+  border-top: 1px solid var(--follow-line);
+}
+
+.capabilityLine {
+  display: grid;
+  grid-template-columns: 4rem 8rem minmax(18rem, 0.85fr) 1fr;
+  gap: 2rem;
+  align-items: start;
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--follow-line);
+}
+
+.capabilityLine > span {
+  color: rgba(243, 240, 232, 0.27);
+  font-size: 0.56rem;
+  font-weight: 650;
+  letter-spacing: 0.17em;
+}
+
+.capabilitySignal {
+  margin: 0;
+  color: rgba(243, 240, 232, 0.37);
+  font-size: 0.56rem;
+  font-weight: 650;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.capabilityLine h3 {
+  margin: 0;
+  font-size: clamp(1.55rem, 2.7vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+
+.capabilityText {
+  margin: 0;
+  color: var(--follow-muted);
+  line-height: 1.7;
+}
+
+.portfolioClosing {
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+}
+
+.portfolioClosing > div {
+  max-width: 83rem;
+}
+
+.portfolioClosing h2 {
+  margin: 0;
+  font-size: clamp(3.1rem, 7vw, 8rem);
+  font-weight: 500;
+  letter-spacing: -0.075em;
+  line-height: 0.98;
+}
+
+.contactPage {
+  background:
+    radial-gradient(
+      circle at 18% 25%,
+      rgba(111, 73, 220, 0.16),
+      transparent 28rem
+    ),
+    radial-gradient(
+      circle at 82% 72%,
+      rgba(58, 123, 139, 0.1),
+      transparent 28rem
+    ), rgba(5, 5, 7, 0.76);
+}
+
+.contactStage {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  padding: 10rem clamp(1.25rem, 6vw, 6rem) 6rem;
+  display: grid;
+  grid-template-columns: minmax(22rem, 0.9fr) minmax(25rem, 0.78fr);
+  gap: clamp(4rem, 9vw, 11rem);
+  align-items: center;
+}
+
+.contactIntro h1 {
+  font-size: clamp(3.6rem, 7vw, 8rem);
+}
+
+.contactTypingWord {
+  display: block;
+  min-height: 1.05em;
+  background: linear-gradient(
+    90deg,
+    var(--follow-violet),
+    var(--follow-gold),
+    var(--follow-cyan)
+  );
+  background-clip: text;
+  color: var(--follow-violet);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.contactLead {
+  max-width: 38rem;
+  margin: 2.5rem 0 0;
+  color: var(--follow-muted);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  line-height: 1.7;
+}
+
+.contactSignalList {
+  margin-top: 4rem;
+  border-top: 1px solid var(--follow-line);
+}
+
+.contactSignalList a {
+  display: grid;
+  grid-template-columns: 2.7rem 1fr auto;
+  gap: 1.2rem;
+  align-items: center;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--follow-line);
+  color: var(--follow-ink);
+  text-decoration: none;
+  transition: padding 250ms ease;
+}
+
+.contactSignalList a:hover {
+  padding-right: 0.6rem;
+  padding-left: 0.6rem;
+}
+
+.contactSignalList > a > span {
+  color: rgba(243, 240, 232, 0.28);
+  font-size: 0.53rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+}
+
+.contactSignalList div {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.contactSignalList strong {
+  font-size: 0.8rem;
+  font-weight: 620;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contactSignalList small {
+  color: rgba(243, 240, 232, 0.4);
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+}
+
+.contactSignalList i {
+  color: rgba(243, 240, 232, 0.42);
+  font-style: normal;
+}
+
+.contactForm {
+  position: relative;
+  display: grid;
+  gap: 1.8rem;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  border: 1px solid rgba(213, 201, 255, 0.16);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.045), transparent 52%),
+    rgba(8, 7, 11, 0.58);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.22);
+}
+
+.contactForm::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: 12%;
+  left: 12%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(215, 188, 130, 0.55),
+    transparent
+  );
+}
+
+.contactFormHeader {
+  margin-bottom: 1rem;
+}
+
+.contactFormHeader h2 {
+  max-width: 31rem;
+  margin: 0;
+  font-size: clamp(2.1rem, 4vw, 4.2rem);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 1;
+}
+
+.contactFormDescription {
+  max-width: 31rem;
+  margin: 1.5rem 0 0;
+  color: var(--follow-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.contactForm label {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.contactForm label > span {
+  color: rgba(243, 240, 232, 0.46);
+  font-size: 0.57rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.contactForm input,
+.contactForm textarea {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid rgba(243, 240, 232, 0.18);
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--follow-ink);
+  font: inherit;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  transition: border-color 250ms ease;
+}
+
+.contactForm input {
+  min-height: 3.3rem;
+}
+
+.contactForm textarea {
+  padding-block: 0.8rem;
+  resize: vertical;
+}
+
+.contactForm input:focus,
+.contactForm textarea:focus {
+  border-bottom-color: var(--follow-violet);
+}
+
+.contactForm input::placeholder,
+.contactForm textarea::placeholder {
+  color: rgba(243, 240, 232, 0.25);
+}
+
+.contactForm button {
+  min-height: 3.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.8rem;
+  padding: 0.4rem 0.5rem 0.4rem 1.4rem;
+  border: 1px solid rgba(243, 240, 232, 0.28);
+  border-radius: 999px;
+  background: rgba(243, 240, 232, 0.94);
+  color: #08070b;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.contactForm button span {
+  display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #0a0910;
+  color: var(--follow-ink);
+}
+
+.contactSuccess {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--follow-cyan);
+}
+
+.contactSuccess p,
+.contactPrivacy {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+.contactPrivacy {
+  color: rgba(243, 240, 232, 0.36);
+}
+
+.contactPrivacy a {
+  color: rgba(243, 240, 232, 0.68);
+}
+
+@media (max-width: 900px) {
+  .chapterHero {
+    grid-template-columns: 1fr;
+    padding-top: 9rem;
+  }
+
+  .chapterRailVisual {
+    min-height: 30rem;
+  }
+
+  .principleLine {
+    grid-template-columns: 3rem 1fr;
+    gap: 1.2rem;
+  }
+
+  .principleSignal {
+    align-self: center;
+  }
+
+  .principleLine h3,
+  .principleText {
+    grid-column: 2;
+  }
+
+  .focusSection {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolioHero,
+  .portfolioIntro,
+  .contactStage {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolioSystem {
+    width: min(90vw, 34rem);
+  }
+
+  .caseStudy {
+    grid-template-columns: 4rem 1fr;
+  }
+
+  .caseStudyVisual {
+    grid-column: 2;
+  }
+
+  .caseStudyCopy {
+    grid-column: 2;
+  }
+
+  .capabilityLine {
+    grid-template-columns: 3rem 1fr;
+    gap: 1.2rem;
+  }
+
+  .capabilityLine h3,
+  .capabilityText {
+    grid-column: 2;
+  }
+
+  .contactStage {
+    padding-bottom: 8rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .chapterHero {
+    min-height: auto;
+    padding-bottom: 5rem;
+  }
+
+  .chapterHero h1,
+  .chapterThesis h2,
+  .chapterClosing h2 {
+    font-size: clamp(2.75rem, 15vw, 4.9rem);
+  }
+
+  .chapterRailVisual {
+    min-height: 25rem;
+  }
+
+  .railCore {
+    width: min(68%, 17rem);
+  }
+
+  .chapterIndex {
+    padding-inline: 0;
+  }
+
+  .chapterThesis,
+  .principleSection,
+  .focusSection,
+  .chapterClosing {
+    padding-block: 7rem;
+  }
+
+  .principleLine {
+    padding-block: 2.3rem;
+  }
+
+  .chapterActions {
+    grid-template-columns: 1fr;
+    margin-top: 7rem;
+  }
+
+  .chapterActions a + a {
+    align-items: flex-start;
+    border-top: 1px solid var(--follow-line);
+    border-left: 0;
+    text-align: left;
+  }
+
+  .portfolioHero {
+    min-height: auto;
+    padding-top: 9rem;
+  }
+
+  .portfolioHero h1,
+  .portfolioIntro h2,
+  .portfolioSectionHeading h2,
+  .portfolioClosing h2,
+  .contactIntro h1 {
+    font-size: clamp(2.75rem, 15vw, 4.9rem);
+  }
+
+  .portfolioIntro,
+  .portfolioProjects,
+  .portfolioCapabilities,
+  .portfolioClosing {
+    padding-block: 7rem;
+  }
+
+  .portfolioSystem {
+    width: 100%;
+  }
+
+  .caseStudy {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    padding-block: 4.5rem;
+  }
+
+  .caseStudyMeta,
+  .caseStudyVisual,
+  .caseStudyCopy {
+    grid-column: 1;
+  }
+
+  .caseStudyVisual {
+    aspect-ratio: 1;
+  }
+
+  .capabilityLine {
+    padding-block: 2.3rem;
+  }
+
+  .contactStage {
+    min-height: auto;
+    padding: 9rem 1.25rem 5rem;
+  }
+
+  .contactForm {
+    padding: 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .followPage *,
+  .followPage *::before,
+  .followPage *::after {
+    scroll-behavior: auto;
+    animation-duration: 0.001ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.001ms;
+  }
+}
