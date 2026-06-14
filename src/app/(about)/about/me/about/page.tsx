@@ -212,6 +212,7 @@ export default function AboutPage() {
           overflowY: "auto",
           overflowX: "visible",
           display: { lg: "flex" },
+          color: "black"
         }}
       >
         {/* TEXT CONTAINER */}

@@ -8,7 +8,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="de">
       <body>
-        {/* <StarsCanvas /> */}
+        <StarsCanvas />
         <SpeedInsights />
         <Analytics />
         <div className="site-content-layer">{children}</div>

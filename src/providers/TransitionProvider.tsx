@@ -17,6 +17,9 @@ export default function TransitionProvider({
   const pathname = usePathname();
   const reducedMotion = useReducedMotion();
 
+  // const isAboutPage = pathname.startsWith("/about/me");
+    const isAboutPage = pathname === '/about/me' || pathname ==='/about/me/about';
+
   return (
     <AnimatePresence mode="wait">
       <Box
@@ -26,6 +29,8 @@ export default function TransitionProvider({
           minHeight: "100vh",
           position: "relative",
           zIndex: 1,
+          background: isAboutPage?
+            "linear-gradient(to bottom, rgb(219 234 254), rgb(254 202 202))" : null,
         }}
       >
         {/* TOP CURTAIN */}
@@ -89,9 +94,7 @@ export default function TransitionProvider({
         />
 
         {/* PAGE CONTENT */}
-        <Box sx={{ minHeight: "100vh", position: "relative", zIndex: 1 }}>
-          {children}
-        </Box>
+                <Box sx={{ height: "calc(100vh - 6rem)" }}>{children}</Box>
       </Box>
     </AnimatePresence>
   );

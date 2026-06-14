@@ -1,8 +1,8 @@
 "use client";
 
-import { Box, Button, Typography } from "@mui/material";
-import { motion } from "framer-motion";
 import Image from "next/image";
+import { motion } from "framer-motion";
+import { Box, Button, Typography } from "@mui/material";
 import Link from "next/link";
 
 const MotionBox = motion.create(Box);
@@ -13,7 +13,7 @@ export default function Homepage() {
       initial={{ y: "-200vh" }}
       animate={{ y: "0%" }}
       transition={{ duration: 1 }}
-      sx={{ height: "100%", pt: 10, zIndex: 9999 }}
+      sx={{ height: "100%", pt: 10 }}
     >
       <Box
         sx={{
@@ -22,7 +22,7 @@ export default function Homepage() {
           gap: 10,
           flexDirection: { xs: "column", lg: "row" },
           px: { xs: 2, sm: 4, md: 6, lg: 10, xl: 24 },
-          zIndex: 9999,
+          color: "black"
         }}
       >
         {/* IMAGE CONTAINER */}
@@ -31,7 +31,6 @@ export default function Homepage() {
             height: { xs: "50%", lg: "100%" },
             width: { lg: "50%" },
             position: "relative",
-            zIndex: 9999,
           }}
         >
           <Image
